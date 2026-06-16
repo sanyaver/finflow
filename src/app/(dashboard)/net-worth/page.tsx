@@ -1,3 +1,5 @@
+'use client';
+
 import { mockNetWorthHistory, mockAccounts, getTotalAssets, getTotalLiabilities, getNetWorth } from '@/lib/mock-data';
 import { formatCurrency } from '@/lib/utils';
 import { NetWorthChart } from '@/components/charts/NetWorthChart';

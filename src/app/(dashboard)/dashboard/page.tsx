@@ -1,3 +1,5 @@
+'use client';
+
 import { DollarSign, TrendingUp, TrendingDown, Wallet, Sparkles, ArrowRight, AlertTriangle } from 'lucide-react';
 import { StatCard } from '@/components/dashboard/StatCard';
 import { AccountCard } from '@/components/dashboard/AccountCard';
