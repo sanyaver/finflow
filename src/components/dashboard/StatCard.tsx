@@ -1,5 +1,6 @@
 'use client';
 
+import { LineChart, Line } from 'recharts';
 import { cn, formatCurrency } from '@/lib/utils';
 import type { LucideIcon } from 'lucide-react';
 
@@ -12,6 +13,7 @@ interface StatCardProps {
   iconColor?: string;
   prefix?: string;
   isNegative?: boolean;
+  sparkline?: number[];
 }
 
 export function StatCard({
@@ -22,8 +24,10 @@ export function StatCard({
   icon: Icon,
   iconColor = 'text-indigo-400',
   isNegative,
+  sparkline,
 }: StatCardProps) {
   const isPositiveChange = change !== undefined && change >= 0;
+  const sparkData = sparkline?.map((v, i) => ({ i, v }));
 
   return (
     <div className="bg-[#12121a] border border-[#1e1e2e] rounded-xl p-5 hover:border-[#2a2a3e] transition-colors">
@@ -36,12 +40,33 @@ export function StatCard({
       <p className={cn('text-2xl font-bold tracking-tight count-up', isNegative ? 'text-red-400' : 'text-white')}>
         {formatCurrency(Math.abs(value))}
       </p>
-      {change !== undefined && (
-        <p className={cn('text-xs mt-1.5 font-medium', isPositiveChange ? 'text-emerald-400' : 'text-red-400')}>
-          {isPositiveChange ? '↑' : '↓'} {Math.abs(change).toFixed(1)}%
-          {changeLabel && <span className="text-[#6b6b80] font-normal ml-1">{changeLabel}</span>}
-        </p>
-      )}
+      <div className="flex items-end justify-between mt-1.5">
+        {change !== undefined ? (
+          <p className={cn('text-xs font-medium', isPositiveChange ? 'text-emerald-400' : 'text-red-400')}>
+            {isPositiveChange ? '↑' : '↓'} {Math.abs(change).toFixed(1)}%
+            {changeLabel && <span className="text-[#6b6b80] font-normal ml-1">{changeLabel}</span>}
+          </p>
+        ) : (
+          <span />
+        )}
+        {sparkData && (
+          <LineChart
+            width={80}
+            height={32}
+            data={sparkData}
+            margin={{ top: 2, right: 0, bottom: 2, left: 0 }}
+          >
+            <Line
+              type="monotone"
+              dataKey="v"
+              stroke="#6366f1"
+              strokeWidth={1.5}
+              dot={false}
+              isAnimationActive={false}
+            />
+          </LineChart>
+        )}
+      </div>
     </div>
   );
 }
